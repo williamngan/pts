@@ -360,6 +360,21 @@ describe("Shaping", () => {
     expect(Number.isFinite(fn(0.75, 2))).toBe(true);
   });
 
+  it.each([
+    "sineIn",
+    "cosineApprox",
+    "elasticIn",
+    "elasticOut",
+    "elasticInOut",
+  ])("%s starts at 0 and ends at c", (name) => {
+    const fn = (Shaping as any)[name];
+    expect(fn(0)).toBe(0);
+    expect(fn(1)).toBe(1);
+    expect(fn(0, 50)).toBe(0);
+    expect(fn(1, 50)).toBe(50);
+    expect(fn(1, 50, 0.3)).toBe(50);
+  });
+
   it("covers piecewise transition boundaries", () => {
     for (const t of [0.1, 0.5, 0.8, 0.95]) {
       expect(Number.isFinite(Shaping.bounceOut(t, 2))).toBe(true);

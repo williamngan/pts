@@ -681,7 +681,7 @@ export class Shaping {
    * @param c the value to shape, default is 1
    */
   static sineIn(t: number, c: number = 1): number {
-    return -c * Math.cos(t * Const.half_pi) + c;
+    return c - c * Math.sin((1 - t) * Const.half_pi);
   }
 
   /**
@@ -709,9 +709,7 @@ export class Shaping {
    */
   static cosineApprox(t: number, c: number = 1) {
     const t2 = t * t;
-    const t4 = t2 * t2;
-    const t6 = t4 * t2;
-    return c * ((4 * t6) / 9 - (17 * t4) / 9 + (22 * t2) / 9);
+    return (c * t2 * (4 * t2 * t2 - 17 * t2 + 22)) / 9;
   }
 
   /**
@@ -752,6 +750,8 @@ export class Shaping {
    * @param p elastic parmeter between 0 to 1. The lower the number, the more elastic it will be. Default is 0.7.
    */
   static elasticIn(t: number, c: number = 1, p: number = 0.7): number {
+    if (t === 0) return 0;
+    if (t === 1) return c;
     const dt = t - 1;
     const s = (p / Const.two_pi) * 1.5707963267948966;
     return (
@@ -766,6 +766,8 @@ export class Shaping {
    * @param p elastic parmeter between 0 to 1. The lower the number, the more elastic it will be. Default is 0.7.
    */
   static elasticOut(t: number, c: number = 1, p: number = 0.7): number {
+    if (t === 0) return 0;
+    if (t === 1) return c;
     const s = (p / Const.two_pi) * 1.5707963267948966;
     return (
       c * (Math.pow(2, -10 * t) * Math.sin(((t - s) * Const.two_pi) / p)) + c
@@ -779,6 +781,8 @@ export class Shaping {
    * @param p elastic parmeter between 0 to 1. The lower the number, the more elastic it will be. Default is 0.6.
    */
   static elasticInOut(t: number, c: number = 1, p: number = 0.6): number {
+    if (t === 0) return 0;
+    if (t === 1) return c;
     let dt = t * 2;
     const s = (p / Const.two_pi) * 1.5707963267948966;
     if (t < 0.5) {
